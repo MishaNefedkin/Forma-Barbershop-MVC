@@ -1,0 +1,39 @@
+@model IReadOnlyList<Reservation>
+@{
+    ViewData["Title"] = "Moje rezerwacje";
+    var now = DateTime.UtcNow;
+}
+<div class="page-heading">
+    <h1>Moje rezerwacje</h1>
+    <a class="button" asp-action="Create">Nowa rezerwacja</a>
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">Nie masz jeszcze żadnych rezerwacji.</p>
+}
+else
+{
+    <div class="list">
+        @foreach (var reservation in Model)
+        {
+            <article class="list-row">
+                <div>
+                    <h2>@reservation.Service.Name</h2>
+                    <p>@Display.Moment(reservation.Slot.StartsAtUtc) · @Display.Money(reservation.Price)</p>
+                </div>
+                <partial name="_Status" model="reservation.Status" />
+                @if (reservation.CanChange(now))
+                {
+                    <div class="actions">
+                        <a class="button button-outline button-small" asp-action="Edit" asp-route-id="@reservation.Id">Edytuj</a>
+                        <form asp-action="Cancel" asp-route-id="@reservation.Id" method="post"
+                              data-confirm="Anulować tę rezerwację?">
+                            <input type="hidden" name="version" value="@reservation.Version" />
+                            <button class="button button-quiet button-small" type="submit">Anuluj</button>
+                        </form>
+                    </div>
+                }
+            </article>
+        }
+    </div>
+}

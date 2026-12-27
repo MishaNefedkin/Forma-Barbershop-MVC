@@ -1,0 +1,21 @@
+<div class="nav-links">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        @if (User.IsInRole(Roles.Admin))
+        {
+            <a asp-controller="Admin" asp-action="Index">Panel administratora</a>
+        }
+        @if (User.IsInRole(Roles.User))
+        {
+            <a asp-controller="Reservations" asp-action="Index">Moje rezerwacje</a>
+        }
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            <button class="nav-action" type="submit">Wyloguj się</button>
+        </form>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login">Zaloguj się</a>
+        <a class="nav-action" asp-controller="Account" asp-action="Register">Utwórz konto</a>
+    }
+</div>

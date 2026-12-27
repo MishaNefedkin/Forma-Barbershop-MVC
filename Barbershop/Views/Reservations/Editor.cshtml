@@ -1,0 +1,24 @@
+@model ReservationEditor
+@{
+    var isEdit = Model.Id.HasValue;
+    ViewData["Title"] = isEdit ? "Edytuj rezerwację" : "Zarezerwuj wizytę";
+}
+<section class="booking-layout booking-page">
+    <div class="booking-intro">
+        <p class="eyebrow">Rezerwacje online</p>
+        <h1>@ViewData["Title"]</h1>
+        @if (isEdit)
+        {
+            <p>Po zapisaniu zmian rezerwacja ponownie oczekuje na decyzję salonu.</p>
+        }
+        else
+        {
+            <p>Wybierz usługę i wolny termin. Po wysłaniu rezerwacja oczekuje na decyzję salonu.</p>
+        }
+        <a class="text-link" asp-action="Index">Moje rezerwacje</a>
+    </div>
+    <div class="booking-panel">
+        <h2>@(isEdit ? "Dane wizyty" : "Wybierz termin wizyty")</h2>
+        <partial name="_BookingForm" model="Model" />
+    </div>
+</section>

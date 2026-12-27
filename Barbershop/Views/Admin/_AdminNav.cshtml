@@ -1,0 +1,7 @@
+<nav class="tabs" aria-label="Panel administratora">
+    @foreach (var tab in new[] { ("Index", "Rezerwacje"), ("Services", "Usługi"), ("Slots", "Terminy") })
+    {
+        var active = Context.GetRouteValue("action") as string == tab.Item1;
+        <a asp-action="@tab.Item1" aria-current="@(active ? "page" : null)">@tab.Item2</a>
+    }
+</nav>

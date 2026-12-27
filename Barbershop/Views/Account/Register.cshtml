@@ -1,0 +1,30 @@
+@model RegisterForm
+@{
+    ViewData["Title"] = "Rejestracja";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<section class="form-panel">
+    <h1>Utwórz konto</h1>
+    <form asp-action="Register" method="post" data-register>
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <div class="field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" type="email" autocomplete="username" maxlength="254" required />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-hint" required />
+            <small id="password-hint">Co najmniej 8 znaków, mała i duża litera, cyfra oraz znak specjalny.</small>
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div class="field">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" autocomplete="new-password" maxlength="128" required />
+            <span asp-validation-for="ConfirmPassword"></span>
+        </div>
+        <button class="button" type="submit">Utwórz konto</button>
+    </form>
+    <p class="form-foot">Masz już konto? <a asp-action="Login" asp-route-returnUrl="@returnUrl">Zaloguj się</a>.</p>
+</section>

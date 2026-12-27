@@ -1,0 +1,24 @@
+@model LoginForm
+@{
+    ViewData["Title"] = "Logowanie";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<section class="form-panel">
+    <h1>Zaloguj się</h1>
+    <form asp-action="Login" method="post">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <div class="field">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" type="email" autocomplete="username" maxlength="254" required />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="current-password" maxlength="128" required />
+            <span asp-validation-for="Password"></span>
+        </div>
+        <button class="button" type="submit">Zaloguj się</button>
+    </form>
+    <p class="form-foot">Nie masz konta? <a asp-action="Register" asp-route-returnUrl="@returnUrl">Zarejestruj się</a>.</p>
+</section>

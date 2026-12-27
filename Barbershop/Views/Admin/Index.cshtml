@@ -1,0 +1,42 @@
+@model Dashboard
+@{
+    ViewData["Title"] = "Panel administratora";
+    var now = DateTime.UtcNow;
+}
+<div class="page-heading"><h1>Panel administratora</h1></div>
+<partial name="_AdminNav" />
+<dl class="stats">
+    <div><dt>Aktywne</dt><dd>@Model.Active</dd></div>
+    <div><dt>Oczekujące</dt><dd>@Model.Pending</dd></div>
+    <div><dt>Zatwierdzone</dt><dd>@Model.Approved</dd></div>
+    <div><dt>Archiwum</dt><dd>@Model.Closed</dd></div>
+</dl>
+<h2>Rezerwacje</h2>
+@if (Model.Queue.Count == 0)
+{
+    <p class="empty">Nie ma jeszcze żadnych rezerwacji.</p>
+}
+else
+{
+    <div class="list">
+        @foreach (var reservation in Model.Queue)
+        {
+            <article class="list-row">
+                <div>
+                    <h3>@reservation.Service.Name</h3>
+                    <p>@Display.Moment(reservation.Slot.StartsAtUtc) · @Display.Money(reservation.Price)</p>
+                    <p>@reservation.CustomerName · @reservation.User.Email @if (reservation.PhoneNumber is not null) { <text> · @reservation.PhoneNumber</text> }</p>
+                </div>
+                <partial name="_Status" model="reservation.Status" />
+                @if (reservation.Status == ReservationStatus.Pending && reservation.CanChange(now))
+                {
+                    <form class="actions" asp-action="Decide" asp-route-id="@reservation.Id" method="post">
+                        <input type="hidden" name="version" value="@reservation.Version" />
+                        <button class="button button-small" type="submit" name="approve" value="true">Zatwierdź</button>
+                        <button class="button button-outline button-small" type="submit" name="approve" value="false">Odrzuć</button>
+                    </form>
+                }
+            </article>
+        }
+    </div>
+}

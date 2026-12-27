@@ -1,0 +1,47 @@
+@model SlotForm
+@{
+    ViewData["Title"] = "Dodaj termin";
+    var today = Display.SalonTime(DateTime.UtcNow).ToString("yyyy-MM-dd");
+}
+<section class="form-panel">
+    <h1>Dodaj termin</h1>
+    <p>Wprowadź datę i godzinę według czasu w Polsce.</p>
+    <form asp-action="CreateSlot" method="post" data-slot-editor>
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <div class="field">
+            <label asp-for="WholeDay"></label>
+            <select asp-for="WholeDay" data-slot-mode>
+                <option value="false">Pojedynczy termin</option>
+                <option value="true">Cały dzień</option>
+            </select>
+            <span asp-validation-for="WholeDay"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Day"></label>
+            <input asp-for="Day" type="date" min="@today" required />
+            <span asp-validation-for="Day"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Time"></label>
+            <input asp-for="Time" type="time" required />
+            <span asp-validation-for="Time"></span>
+        </div>
+        <fieldset data-slot-range>
+            <legend>Ustawienia na cały dzień</legend>
+            <div class="field">
+                <label asp-for="EndTime"></label>
+                <input asp-for="EndTime" type="time" />
+                <span asp-validation-for="EndTime"></span>
+            </div>
+            <div class="field">
+                <label asp-for="IntervalMinutes"></label>
+                <input asp-for="IntervalMinutes" type="number" min="1" max="1439" step="1" />
+                <span asp-validation-for="IntervalMinutes"></span>
+            </div>
+        </fieldset>
+        <div class="actions">
+            <button class="button" type="submit">Zapisz</button>
+            <a class="quiet-link" asp-action="Slots">Wróć do terminów</a>
+        </div>
+    </form>
+</section>

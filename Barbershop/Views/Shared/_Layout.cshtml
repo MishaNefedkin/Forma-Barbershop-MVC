@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141310" />
+    <title>@ViewData["Title"] · Forma Barbershop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+    <header class="header">
+        <nav class="shell nav" aria-label="Menu główne">
+            <a class="brand" asp-controller="Home" asp-action="Index">FORMA<span>BARBERSHOP</span></a>
+            <div class="site-nav">
+                <a asp-controller="Home" asp-action="Index" asp-fragment="o-nas">O salonie</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="uslugi">Cennik</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="portfolio">Inspiracje</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="booking">Rezerwacje</a>
+            </div>
+            <partial name="_AccountNav" />
+        </nav>
+    </header>
+    <main id="main" class="@(ViewData["Landing"] is true ? "landing" : "shell content")">
+        @if (TempData["Notice"] is string notice)
+        {
+            <div class="notice @(ViewData["Landing"] is true ? "shell" : "")" role="status">@notice</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="footer">
+        <div class="shell footer-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">FORMA<span>BARBERSHOP</span></a>
+            <span>Terminy podajemy według czasu w Polsce.</span>
+            <a class="text-link" asp-controller="Home" asp-action="Index" asp-fragment="booking">Rezerwacje online</a>
+        </div>
+    </footer>
+</body>
+</html>
